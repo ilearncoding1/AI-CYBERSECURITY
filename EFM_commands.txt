@@ -1,0 +1,18 @@
+# EFM Phishing Detection Project: Key Commands
+
+# 1. Train the model on your email dataset
+python train_with_email_dataset.py
+
+# 2. Test the model on real emails from your inbox (IMAP)
+python fetch_and_test_emails.py
+
+# 3. (Optional) Test the model directly with a specific phishing email
+python test_direct_phishing.py
+
+# 4. (If you update emails_dataset.csv with new examples, retrain the model)
+python train_with_email_dataset.py
+
+Email : lindabromist@gmail.com
+pass : hazw nvko xheg yuce -> how to get -> search app password in manage google account 
+IMAP server : imap.gmail.com
+

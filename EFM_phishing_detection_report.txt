@@ -1,0 +1,144 @@
+# EFM Phishing Email Detection Project – Full Report
+
+## Objective
+Build and demonstrate an AI model that automatically detects phishing emails using real email data, and test it on actual inbox messages.
+
+## Dataset Preparation
+- **emails_dataset.csv**: Contains two columns: `label` (spam/ham) and `text` (email content).
+- Includes realistic phishing (spam) and legitimate (ham) emails in English and French, with professional and bank-style examples.
+
+## Model Training (train_with_email_dataset.py)
+- **Libraries Used:** pandas, string, sklearn (TF-IDF, Naive Bayes, train/test split, metrics), joblib.
+- **Steps:**
+  1. Load the dataset.
+  2. Preprocess text: lowercase, remove punctuation, strip whitespace.
+  3. Encode labels: 'spam' to 1, 'ham' to 0.
+  4. Feature extraction: TF-IDF (unigrams and bigrams).
+  5. Train/test split.
+  6. Train Multinomial Naive Bayes classifier.
+  7. Evaluate: print accuracy and classification report.
+  8. Save model and vectorizer for later use.
+
+## Email Testing (fetch_and_test_emails.py)
+- Loads trained model and vectorizer.
+- Connects to email inbox using IMAP (Gmail, Outlook, etc.).
+- Fetches latest emails from inbox and spam folders.
+- Preprocesses each email using same cleaning as training.
+- Predicts if each email is phishing or safe, prints result.
+
+## Iterative Improvement
+- Added more phishing and ham examples, including professional, multilingual, and bank-style content.
+- Balanced dataset to reduce false positives and improve generalization.
+- Retrained model after each update for better accuracy.
+
+## Cleanup for EFM Demo
+- Removed files not needed for final demo (old datasets, SMS scripts, conversion scripts, etc.).
+- Kept only:
+  - emails_dataset.csv
+  - train_with_email_dataset.py
+  - fetch_and_test_emails.py
+  - phishing_model.joblib
+  - vectorizer.joblib
+
+## Commands Used
+- Training: `python train_with_email_dataset.py`
+- Testing: `python fetch_and_test_emails.py`
+- (Optional) Direct test: `python test_direct_phishing.py`
+- Retrain after updating dataset.
+
+## Conclusion
+A real, working AI phishing detection system using Python and machine learning. Iteratively improved by expanding and balancing the dataset, and demonstrated effectiveness on real emails. This project is a strong example of practical AI in cybersecurity.
+
+## Keywords
+AI, phishing detection, machine learning, email security, Naive Bayes, TF-IDF, IMAP, Python, dataset, EFM, cybersecurity
+
+
+EFM Phishing Email Detection Project – Full Report
+1. Objective
+To build and demonstrate an AI model that can automatically detect phishing emails using real email data, and test it on actual inbox messages.
+
+2. Dataset Preparation
+emails_dataset.csv:
+You created and curated a CSV file containing two columns: label (spam/ham) and text (the email content).
+You included a variety of realistic phishing (spam) and legitimate (ham) emails, in both English and French, with special attention to professional and bank-style phishing.
+Why:
+A diverse, realistic dataset is essential for the model to learn the difference between phishing and legitimate emails.
+
+3. Model Training (train_with_email_dataset.py)
+Libraries Used:
+
+pandas for data handling.
+string for text cleaning.
+sklearn for feature extraction, model training, and evaluation.
+joblib for saving the model and vectorizer.
+Steps:
+
+Load the dataset:
+
+df = pd.read_csv('emails_dataset.csv')
+Text preprocessing:
+Lowercase, remove punctuation, and strip whitespace for consistency.
+
+def clean_text(text):    if not isinstance(text, str):        return ""    text = text.lower()    text = text.translate(str.maketrans('', '', string.punctuation))    text = text.strip()    return textdf['text'] = df['text'].apply(clean_text)
+Label encoding:
+Map 'spam' to 1 and 'ham' to 0.
+
+y = df['label'].map({'spam': 1, 'ham': 0})
+Feature extraction:
+Use TF-IDF vectorization (with unigrams and bigrams) to convert text to numerical features.
+
+vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))X_vectorized = vectorizer.fit_transform(df['text'])
+Train/test split:
+Split data for training and evaluation.
+
+X_train, X_test, y_train, y_test = train_test_split(X_vectorized, y, test_size=0.25, random_state=42)
+Model training:
+Train a Multinomial Naive Bayes classifier.
+
+model = MultinomialNB()model.fit(X_train, y_train)
+Evaluation:
+Print accuracy and a classification report.
+
+y_pred = model.predict(X_test)print("Model Accuracy:", accuracy_score(y_test, y_pred))print("\nClassification Report:\n", classification_report(y_test, y_pred))
+Save the model and vectorizer:
+For later use in email testing.
+
+joblib.dump(model, 'phishing_model.joblib')joblib.dump(vectorizer, 'vectorizer.joblib')
+Why:
+Each step ensures the model can learn from real email data, generalize to new messages, and be reused for live testing.
+
+4. Testing on Real Emails (fetch_and_test_emails.py)
+What it does:
+Loads the trained model and vectorizer.
+Connects to your email inbox using IMAP (Gmail, Outlook, etc.).
+Fetches the latest emails from both inbox and spam folders.
+Preprocesses each email using the same cleaning as training.
+Predicts if each email is phishing or safe, and prints the result.
+Why:
+This script demonstrates the real-world application of your model, showing how AI can help protect users from phishing in their actual inbox.
+
+5. Iterative Improvement
+You added more phishing and ham examples, especially those with professional, multilingual, and bank-style content.
+You balanced the dataset to reduce false positives and improve generalization.
+You retrained the model after each update for better accuracy.
+Why:
+Machine learning models improve with more and better data. Iterative updates help the model learn to distinguish subtle differences between phishing and legitimate emails.
+
+6. Cleanup for EFM Demo
+You removed all files not needed for your final demo (old datasets, scripts for SMS, conversion, etc.).
+You kept only:
+emails_dataset.csv
+train_with_email_dataset.py
+fetch_and_test_emails.py
+phishing_model.joblib
+vectorizer.joblib
+Why:
+A clean project folder makes your demo professional and easy to follow.
+
+7. Commands Used
+Training: python train_with_email_dataset.py
+Testing: python fetch_and_test_emails.py
+(Optional) Direct test: python test_direct_phishing.py
+Retrain after updating dataset.
+8. Conclusion
+You built a real, working AI phishing detection system using Python and machine learning. You iteratively improved your model by expanding and balancing your dataset, and you demonstrated its effectiveness on real emails. This project is a strong example of practical AI in cybersecurity.
